@@ -103,7 +103,7 @@ python scripts/make_figures.py && python scripts/make_bicycle_figures.py   # fig
 ```sh
 python3 -m venv .venv && . .venv/bin/activate
 pip install -e ".[dev]"
-pytest -q                        # 해석해로 검증 (1/4 차량 12개 + 자전거 모델 시험)
+pytest -q                        # 해석해로 검증 28개 (1/4 차량 12개 + 자전거 모델 16개)
 python scripts/make_figures.py   # figures/*.png 다시 만들기(난수 씨앗 고정)
 jupyter notebook notebooks/quarter_car.ipynb
 ```
