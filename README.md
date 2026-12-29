@@ -102,7 +102,7 @@ jupyter notebook notebooks/quarter_car.ipynb
 
 ## 라이선스
 
-- 코드: [MIT](LICENSE)
+- 코드: [MIT](LICENSE)(적용 범위 안내: [NOTICE](NOTICE))
 - 그림·문서: [CC BY 4.0](LICENSE-CC-BY-4.0.md) — 출처 「필드원랩 (Field One Lab)」
 
 ## 문의

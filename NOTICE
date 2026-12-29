@@ -1,0 +1,6 @@
+# 라이선스 적용 범위 안내
+
+[LICENSE](LICENSE)는 표준 MIT 본문입니다(GitHub 가 인식하도록 본문만 둠). 적용 범위에 대한 안내는 아래와 같습니다.
+
+코드(src/, tests/, 스크립트, 노트북의 코드 칸)에 적용된다. 그림·문서(README, docs/, figures/)는
+CC BY 4.0 — LICENSE-CC-BY-4.0.md 참조. 출처는 「필드원랩 (Field One Lab)」으로 밝힌다.
