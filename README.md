@@ -1,10 +1,23 @@
-# 1/4 차량 동역학 예제 (vehicle-dynamics-examples)
+# 차량 동역학 예제 (vehicle-dynamics-examples)
+
+[![test](https://github.com/fieldonelab/vehicle-dynamics-examples/actions/workflows/test.yml/badge.svg)](https://github.com/fieldonelab/vehicle-dynamics-examples/actions/workflows/test.yml)
+[![license: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 
 교과서에 나오는 **2자유도 1/4 차량(quarter-car)** 모델을 Python(numpy·scipy·matplotlib)으로 푼 예제입니다. 계단·정현·ISO 8608 노면 입력에 대한 **승차감(차체 가속도 RMS)** 과 **타이어 접지 변동**을 계산하고, 매개변수를 훑는 그림과 노트북, 해석해로 검증하는 시험을 담았습니다.
 
 > 필드원랩이 직접 만든 **견본**입니다. 고객 자료·특정 차량의 제원이 아니며, 실제 차량의 성능을 말하지 않습니다.
 
 ![주파수 응답](figures/01_frequency_response.png)
+
+**3줄로 재현**
+
+```sh
+pip install -e ".[dev]"
+pytest -q --cov=quartercar --cov=bicycle      # 해석해 시험 + 커버리지
+python scripts/make_figures.py && python scripts/make_bicycle_figures.py   # figures/*.png
+```
+
+포함: ① 1/4 차량(2자유도 수직 진동) ② **자전거(2자유도 횡·요) 모델의 조향 응답·안정성**(아래 「자전거 모델」).
 
 ## 모델
 
@@ -64,12 +77,33 @@
 
 ![속도·노면 등급](figures/06_speed_road_class.png)
 
+## 자전거 모델(조향 응답·안정성)
+
+![조향 응답](figures/07_bicycle_steer_response.png)
+![안정성](figures/08_bicycle_stability.png)
+
+선형 단일 트랙 모델(상태 β·r, 입력 앞바퀴 조향각 δ, 일정 속도 V):
+
+```
+ m V (β' + r) = Cf (δ − β − a r/V) + Cr (−β + b r/V)
+ Iz r'        = a Cf (δ − β − a r/V) − b Cr (−β + b r/V)
+```
+
+| 항목 | 식 | 기본값 결과 |
+|---|---|---|
+| 언더스티어 구배 | K = m/L · (b/Cf − a/Cr) | K = 1.8 deg/g (언더스티어) |
+| 정상 상태 요 이득 | r/δ = V / (L + K V²) | 특성 속도 V_ch = √(L/K) ≈ 29 m/s 에서 최대 |
+| 안정 조건 | 특성식 s² + p₁ s + p₀ = 0 의 p₀ > 0 | 언더스티어는 전 속도 안정 |
+| 오버스티어 임계속도 | V_crit = √(−L/K) (K < 0) | Cr 를 50 000 N/rad 로 낮춘 예: K = −2.3 deg/g, V_crit ≈ 26 m/s 에서 정상 상태 발산 |
+
+매개변수(m 1 500 kg, Iz 2 500 kg·m², a 1.2 m, b 1.5 m, Cf 90 000 N/rad, Cr 110 000 N/rad)는 **일반 승용차 규모의 대표값**이며 특정 차량과 무관합니다. 식은 Gillespie(1992) 6장, Rajamani *Vehicle Dynamics and Control* 2장 등 교과서의 선형 자전거 모델과 같은 형태이고, 이 저장소의 시험(`tests/test_bicycle.py`)이 닫힌 식과 상태공간 고유값·정상 상태 해가 일치하는지 확인합니다. 코드: `bicycle/model.py`. 한계: 선형 타이어(포화 없음)·소각·일정 속도·롤 없음.
+
 ## 실행
 
 ```sh
 python3 -m venv .venv && . .venv/bin/activate
 pip install -e ".[dev]"
-pytest -q                        # 해석해로 검증 (12개)
+pytest -q                        # 해석해로 검증
 python scripts/make_figures.py   # figures/*.png 다시 만들기(난수 씨앗 고정)
 jupyter notebook notebooks/quarter_car.ipynb
 ```
